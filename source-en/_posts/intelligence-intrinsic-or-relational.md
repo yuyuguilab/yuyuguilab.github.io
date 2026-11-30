@@ -1,5 +1,5 @@
 ---
-title: "Intelligence: Definition and Clarification"
+title: "What Is Intelligence: Definition and Clarification"
 date: 2026-11-27 12:00:00
 categories: [技术]
 tags: [AI, intelligence definitions, human-referential fitting, relational property, philosophy]
