@@ -26,7 +26,10 @@
 
 {# —— 最新文章 —— #}
 <section class="card" id="posts">
-  <h2>{{ __('home.posts') }}</h2>
+  <div class="card-head">
+    <h2>{{ __('home.posts') }}</h2>
+    <a class="more-link" href="{{ url_for('archives/') }}">{{ __('home.recent') }} →</a>
+  </div>
   {% if page.posts and page.posts.length %}
     <ul class="post-list">
       {% for post in page.posts.toArray().slice(0, 8) %}

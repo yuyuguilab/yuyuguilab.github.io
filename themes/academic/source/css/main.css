@@ -323,6 +323,17 @@ html[data-theme="dark"] .mini-link:hover { background: rgba(56, 84, 112, 0.4); }
 .post-head .crumbs a { color: var(--muted); }
 .post-back { margin-top: 2.5rem; font-size: 14.5px; }
 
+/* —— 卡片头（标题 + 更多链接） —— */
+.card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.card-head .more-link { font-size: 14.5px; color: var(--muted); text-decoration: none; }
+.card-head .more-link:hover { color: var(--link); }
+
+/* —— 翻页导航 —— */
+.pagination { margin-top: 2.5rem; font-size: 14.5px; text-align: center; }
+.pagination a, .pagination span { display: inline-block; margin: 0 .2rem; padding: .3rem .65rem; border-radius: 6px; color: var(--muted); text-decoration: none; }
+.pagination a:hover { color: var(--link); }
+.pagination span.current { color: var(--text); font-weight: 600; }
+
 /* ---------------- 页脚 ---------------- */
 .footer {
   text-align: center;

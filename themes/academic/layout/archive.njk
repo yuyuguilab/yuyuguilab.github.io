@@ -19,6 +19,7 @@
   {% else %}
     <p style="color:var(--muted)">{{ __('archive.empty') }}</p>
   {% endif %}
+  {% include '_partials/paginator.njk' %}
   <p class="post-back"><a href="{{ url_for('/') }}">{{ __('post.back_home') }}</a></p>
 </section>
 {% endblock %}
