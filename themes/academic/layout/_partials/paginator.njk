@@ -1,0 +1,6 @@
+{# 翻页导航：仅多页时渲染（归档等时间线页使用；分类/标签页 per_page:0 不经过此模板） #}
+{% if page.total and page.total > 1 %}
+<nav class="pagination">
+  {{ paginator({ prev_text: '←', next_text: '→', mid_size: 1, end_size: 1 }) }}
+</nav>
+{% endif %}
