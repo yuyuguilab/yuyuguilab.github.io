@@ -55,7 +55,7 @@ We designed a lifecycle scale that grades “how a training pipeline treats fail
 - **L3 Component** — purpose-designed components for failure data are actually running;
 - **L4 First-class** — failure records are collected, attributed, retained, and released at scale just as success records are, becoming part of a public methodology.
 
-On top of that sit six sub-dimensions (error localization, causal attribution, reflective correction, and so on), with criteria frozen in a codebook and every coding anchored to a primary source — you may disagree with our grades, and you can go check our citations.
+On top of that sit six sub-dimensions (error localization, causal attribution, reflective correction, and so on), with criteria frozen in a codebook and every coding anchored to a primary source — you may disagree with our grades, and you can go check our citations. Reliability has been checked too: a pre-registered blind recoding of a stratified 20% sample, run by a fresh independent AI coding agent, reached raw agreement 0.838 and Cohen's κ = 0.818 on 74 coding decisions; all records are public.
 
 ![Lifecycle framework](/images/failure-data-fig1.png)
 
