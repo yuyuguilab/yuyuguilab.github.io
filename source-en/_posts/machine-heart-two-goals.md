@@ -42,13 +42,13 @@ So the two goals each have a clean pedigree:
 
 **The engineering goal of AI** — success means tasks performed: exams passed, problems solved, code generated. Its criteria are public, dense, and consensual. Benchmarks are its scoreboard.
 
-**The realization goal of the machine heart** — success means a mind actually instantiated: the system doesn't just act as if it has a mind, it *has* one. There is no consensus criterion for this. The most formalized candidate theory (integrated information theory) holds that a purely feed-forward system has zero integration no matter how capable — and that theory itself carries a 124-signatory open letter branding it pseudoscience. One goal has a scoreboard; the other has an argument about whether a scoreboard is possible.
+**The realization goal of the machine mind** — success means a mind actually instantiated: the system doesn't just act as if it has a mind, it *has* one. There is no consensus criterion for this. The most formalized candidate theory (integrated information theory) holds that a purely feed-forward system has zero integration no matter how capable — and that theory itself carries a 124-signatory open letter branding it pseudoscience. One goal has a scoreboard; the other has an argument about whether a scoreboard is possible.
 
-Two goals. Separate journals, separate societies, incommensurable criteria. **The problem: public discourse has never kept them in separate books.**
+Two goals. Separate journals, separate workshops, incommensurable criteria. **The problem: public discourse has never kept them in separate books.**
 
 ## 3. How the books got cooked
 
-The error has a name: the **progress-transfer illusion** — silently booking measured progress on the engineering goal as progress toward the machine heart.
+The error has a name: the **progress-transfer illusion** — silently booking measured progress on the engineering goal as progress toward the machine mind.
 
 Every capability jump gets recorded by the public, the press, and the marketers as "one step closer to a mind." Note that **no such transfer ever actually occurs** — capability belongs on one ledger, mind on the other, and the two do not reconcile. But the phantom transfer happens daily, maintained by four mechanisms:
 
@@ -61,7 +61,7 @@ Every capability jump gets recorded by the public, the press, and the marketers 
 
 This is the satisfying part: **one conceptual correction rewrites four everyday judgments at once.**
 
-**① Public over-attribution gets a mechanism.** Psychologists documented the "illusion of AI consciousness" in *Science*. The transfer illusion supplies its structure: the public isn't foolish — people register capability progress *correctly*, then post it to the wrong ledger, because the ledger has one column. The remedy isn't ridicule; it's a second column.
+**① Public over-attribution gets a mechanism.** Psychologists named the "illusion of AI consciousness" in *Science*. The transfer illusion supplies its structure: the public isn't foolish — people register capability progress *correctly*, then post it to the wrong ledger, because the ledger has one column. The remedy isn't ridicule; it's a second column.
 
 **② Milestone personhood panics lose their fuse.** Every release day re-litigates "should AI get personhood" — from the European Parliament's 2017 "electronic person" resolution (rejected by 150+ experts) to each model launch. But a capability milestone is simply not the kind of event that opens such a proceeding: personhood is an institutional-legal act with its own criteria, never an automatic consequence of benchmark scores. A milestone may trigger *assessment*; it must never trigger *conferral* by default.
 
@@ -73,9 +73,11 @@ This is the satisfying part: **one conceptual correction rewrites four everyday 
 
 Because of an **asymmetry of evaluability**.
 
-The engineering goal produces a dense, public, constantly rising stream of scores. The realization goal produces, by its nature, an argument about criteria. A goal with a scoreboard and a goal without one cannot stably share a discourse — **the scoreboard colonizes the vacuum**. Capability metrics are always available, always quotable; the mind question has no instrument whose verdict anyone would accept. So the phantom transfer drifted downstream for 76 years: not because nobody doubted it, but because every doubt stopped short of the *goal* level.
+The engineering goal produces a dense, public, constantly rising stream of scores. The realization goal produces, by its nature, an argument about criteria. A goal with a scoreboard and a goal without one cannot stably share a discourse — **the scoreboard colonizes the vacuum**. Capability metrics are always available, always quotable; the mind question has no instrument whose verdict anyone would accept. So the phantom transfer drifted downstream for 76 years: not because nobody doubted it, but because no doubt ever grew into a defensible claim.
 
-The academy, meanwhile, has been converging on the split from every direction: 2022–2026 brought Tononi's group formalizing "functionally equivalent without being phenomenally equivalent," a nineteen-author framework concluding "no current AI systems are conscious," the *Synthese* argument that consciousness is irrelevant to intelligence, and *Communications of the ACM* pleading: "separate what machines do from what we wish them to be." All the ingredients were on the table. What was missing was the declaration that completes the assembly: **the machine heart and artificial intelligence are two different goals, and progress does not transfer.**
+The academy, meanwhile, has been converging on the split from every direction: 2023–2026 brought Tononi's group formalizing "functionally equivalent without being phenomenally equivalent," a nineteen-author framework concluding "no current AI systems are conscious," the *Synthese* argument that consciousness is irrelevant to intelligence, and *Communications of the ACM* pleading: "separate what machines do from what we wish them to be."
+
+The separation itself, moreover, was already on record. In 2020 Reggia, Katz, and Davis wrote in the *Journal of Artificial Intelligence and Consciousness* that artificial consciousness has grown largely outside mainstream AI, "with separate goals and criteria for success" — and called that state of affairs unfortunate. All the ingredients were on the table, and so was the regret. What nobody had done was take the next step and defend it: **the machine mind and artificial intelligence are two different goals, the separation is right rather than unfortunate, and progress does not transfer.**
 
 ## 6. This is not rhetoric
 
@@ -87,7 +89,7 @@ Two different goals; progress does not transfer. Next time the "is it conscious 
 
 ## Citation
 
-- **Source paper**: *Two Different Goals: Dissociating the Machine Mind from Artificial Intelligence*, v1.0.0 · doi:[10.5281/zenodo.23969048](https://doi.org/10.5281/zenodo.23969048) · [GitHub](https://github.com/yuyuguilab/machine-heart-two-goals)
+- **Source paper**: *Two Different Goals: Dissociating the Machine Mind from Artificial Intelligence*, v1.1.0 · doi:[10.5281/zenodo.23969047](https://doi.org/10.5281/zenodo.23969047) · [GitHub](https://github.com/yuyuguilab/machine-heart-two-goals)
 - **Theory**: *Fitting the Practice, Not the Works* · [GitHub](https://github.com/yuyuguilab/practice-fitting-theory)
 - **Failure-data audit**: *Success Provides Direction, Failure Provides Precision* · [GitHub](https://github.com/yuyuguilab/failure-data-audit)
 - **Methodology**: *Fitting the Practice: A Data Methodology* · [GitHub](https://github.com/yuyuguilab/practice-fitting-methodology)
