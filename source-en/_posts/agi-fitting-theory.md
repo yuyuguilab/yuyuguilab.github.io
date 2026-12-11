@@ -110,7 +110,7 @@ So the conclusion, to the exact word: **the topic has been touched; the axis has
 
 **The evidence map (figure from the paper).** Eight “object-of-fitting” dimensions × two modalities, explicitly addressed / implicitly touched. Look at row D8 (experience type): the explicit column is entirely empty (0/80), while implicit touches show 9 dots — precisely the visualization of “touched, but never named.”
 
-One more piece of an earlier puzzle: we ran a dedicated audit of failure data, and of 33 training-data lifecycle documents, not one gave failure records equal standing with success data. The industry has been treating practice's most information-dense artifact — the mistake notebook (the notebook of corrected mistakes that students keep) — as exhaust.
+One more piece of an earlier puzzle: we ran a dedicated audit of failure data, and of 33 training-data lifecycle documents, not one gave failure records equal standing with success data. The industry has been discarding practice's most information-dense artifact — the mistake notebook (the notebook of corrected mistakes that students keep).
 
 **The temporal pattern** adds a time axis to the picture: of the 80 documents, only 2 explicitly treat “practice as flow” as a data source, and both date from 2026 — one is DeepSeek's disclosure of flowing employees' everyday usage and failure cases back into training, the other a commentary from the same period proposing stock/flow engineering. By contrast, “works as stock” has appeared continuously since 2022. How to read this: not a trend, but an **onset** — the industry is standing right at the turning point.
 
@@ -145,7 +145,7 @@ Hence the stance: **AGI should be built and governed as an augmentative tool —
 
 ## 6. After the Theory
 
-The theory paper is published, with all coding data, the absence-search logs, and the falsification conditions. The engineering companion, *Fitting the Practice: A Data Methodology for Frontier Model Training*, is also online: it distills the theory into 14 protocol components and runs an item-by-item readiness audit of eight 2026 flagship models. The result in one line: production line 0.393, governance line 0.333, **distribution line 0.062** — on the question of “whom to cover, and which experiences,” the whole industry is nearly blank.
+The theory paper is published, with all coding data, the absence-search logs, and the falsification conditions. The engineering companion, *Fitting the Practice: A Data Methodology for Frontier Model Training*, is also online: it distills the theory into 14 protocol components and runs an item-by-item readiness audit of eight 2026 flagship models. The result in one line: production line 0.411, governance line 0.292, **distribution line 0.094** — on the question of “whom to cover, and which experiences,” the whole industry is nearly blank.
 
 This is exactly where the flow pipeline has to be built from zero. The next post explains how.
 

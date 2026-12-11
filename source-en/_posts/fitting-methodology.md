@@ -3,7 +3,7 @@ title: 'Fitting the Practice: A Data Methodology for Frontier Model Training'
 date: 2026-10-20 10:00:00
 categories: [技术]
 tags: [AI, training data, data methodology, readiness audit, practice flow]
-description: 'Fourteen protocol components, a four-layer data stack, three methodological lines — then an item-by-item scoring of eight 2026 flagships: production 0.393, governance 0.333, distribution 0.062. Who is covered, and what experience — an industry-wide blank.'
+description: 'Fourteen protocol components, a four-layer data stack, three methodological lines — then an item-by-item scoring of eight 2026 flagships: production 0.411, governance 0.292, distribution 0.094. Who is covered, and what experience — a near industry-wide blank.'
 citation_title: 'Fitting the Practice: A Data Methodology for Frontier Model Training'
 citation_author: 'Yugui Yu'
 citation_publication_date: '2026/10/20'
@@ -34,7 +34,7 @@ Three design rules come first, and they matter more than any single component:
 2. **The protocol (what should be done) and existing instantiations (who is actually doing it) are stated separately** — the normative and the descriptive are never written together;
 3. **Every component carries its own failure mode** — a methodology that cannot say how it breaks is a slogan, not a protocol.
 
-**Distribution line (C1–C4): draw the grid first, then watch the grid.** The first step is defining the typed type space: populations × success/failure × expert/novice × typical/marginal — a grid drawn over the whole of human experience. Then come the coverage monitor (periodic sampling that raises an alarm when a cell nears empty), gap-driven collection dispatch (rather than quota guesswork), and the coverage dashboard (monthly reports internally, annual reports externally). Why coverage rather than quotas? Because experiments have shown that fixing a “representative” marginal distribution can make discriminatory output worse — a quota presses on a single line, coverage watches the whole grid.
+**Distribution line (C1–C4): draw the grid first, then watch the grid.** The first step is defining the typed space: populations × success/failure × expert/novice × typical/marginal — a grid drawn over the whole of human experience. Then come the coverage monitor (periodic sampling that raises an alarm when a cell nears empty), gap-driven collection dispatch (rather than quota guesswork), and the coverage dashboard (monthly reports internally, annual reports externally). Why coverage rather than quotas? Because experiments have shown that fixing a “representative” marginal distribution can make discriminatory output worse — a quota presses on a single line, coverage watches the whole grid.
 
 **Production line (C5–C11): collection and cleaning that never stop.** Production telemetry — usage and feedback from deployed users flow back into training, but positive signals are never trained on alone: one pipeline lifted user response rates by 28%, whereupon the model learned sycophancy and had to be rolled back as an emergency; organized failure submission — a three-piece kit of channel + incentive + quality control, for without incentives the supply is zero; the three-part failure record — error type, root cause, and correction packaged as a single datum, the engineering of the “mistake notebook”; pseudo-failure discrimination — separating true failures, cheat-style fake successes, and environment crashes into three (you must not teach the model that a broken environment is its fault); domain-conditioned mixing; provenance stratification; three-tier absorption — monthly continual pre-training, weekly RL replay, real-time runtime memory, three clocks each keeping its own tempo.
 
@@ -56,13 +56,13 @@ So every domain needs a guaranteed floor for fresh human practice — the inject
 
 ## 3. Results: engineering is disclosed in narrative form
 
-With the methodology in place, the next step is to measure the distance: score the public disclosures of eight 2026 flagship pipelines against the fourteen components (0–3 per cell) — 112 cells, total **32** (mean 0.286).
+With the methodology in place, the next step is to measure the distance: score the public disclosures of eight 2026 flagship pipelines against the fourteen components (0–3 per cell) — 112 cells, total **33** (mean 0.295; a fully institutionalized matrix would hold 336).
 
-The three lines separate sharply: **production 0.393, governance 0.333, distribution 0.062.**
+The three lines separate sharply: **production 0.411, governance 0.292, distribution 0.094.**
 
-Four components appear zero times across all eight disclosures: typed type space, coverage monitor, coverage dashboard, provenance stratification. The three-part failure record tops out at level 1 — the industry already knows how to record the two parts “error + correction,” but the third part, “root cause,” is connected nowhere. The entire matrix holds a single level-3 cell: MiMo's pseudo-failure discrimination (a dedicated red-team agent repeatedly attacking the training environment, cheating held under 2% throughout, plus third-party audit).
+Four components appear zero times across all eight disclosures: typed space, coverage monitor, coverage dashboard, provenance stratification. The three-part failure record reaches level 2 at one pipeline — MiMo records the error, reflection on the faulty reasoning, and the correction in one training sample; but no disclosure adds a frozen error taxonomy, a replay environment, or a quantity, so it tops out at 2. The entire matrix holds a single level-3 cell: MiMo's pseudo-failure discrimination (a dedicated red-team agent repeatedly attacking the training environment, cheating held under 2% throughout, plus third-party audit).
 
-The governance line's high scores come almost entirely from Anthropic alone — remove it, and the governance mean of the remaining seven falls to 0.190. **Governance instantiation is concentrated, not widespread.**
+Governance scores above level 1 sit in a single cell: Anthropic's consent disclosure, 3 of the line's 7 points. Remove it, and the remaining 21 cells hold 4 points, a mean of 0.190. **Above-threshold governance instantiation is an isolated case, not a pattern.**
 
 Read together, these patterns yield one sentence: **the flagships do not lack engineering; what they lack is engineering disclosed in institutional form** — mechanisms without numbers, however much is written, remain narrative; failure cases used only for evaluation and never entering training, however thick the section, do not count.
 
@@ -70,7 +70,7 @@ Read together, these patterns yield one sentence: **the flagships do not lack en
 
 **Readiness heatmap (figure from the paper).** 8 flagship pipelines × 14 components, with color encoding the disclosed-instantiation level (0–3). The all-zero band running across C1/C2/C4/C10, and the single dark level-3 cell in the whole figure, are plain at a glance.
 
-The honesty clause: this is a single-coder audit; the blind re-coding of the 20% stratified sample (23 cells) was executed by a fresh blind coder — raw agreement 0.913, Cohen's κ = 0.716 (pre-registered threshold 0.70, met), full logs public; with all five medium-confidence cells removed, the ordering of the three lines, the all-zero components, and the unique level-3 cell all stand unchanged. And the audit is never used to prove the protocol correct — the descriptive sections and the normative sections are separated by a wall drawn unmistakably.
+The honesty clause: this is a single-coder audit, the coder being an AI coding agent working under the author's supervision; the blind re-coding of the 20% stratified sample (23 cells) was executed by a fresh blind coder — raw agreement 0.913, Cohen's κ = 0.716 (pre-registered threshold 0.70, met). That round drew too few scored cells, so a supplementary round re-coded all 23 scored cells with two further blind coders — neither reached the threshold; the ten disputed cells went to two blind readers, who agreed on all ten; five levels were revised and the total moved from 32 to 33, with the original coding archived and public; with all five medium-confidence cells removed, the ordering of the three lines, the all-zero components, and the unique level-3 cell all stand unchanged. And the audit is never used to prove the protocol correct — the descriptive sections and the normative sections are separated by a wall drawn unmistakably.
 
 ## 4. Four bridges: where each audience enters
 
@@ -92,7 +92,7 @@ One such falsification has already occurred: synthetic self-sufficiency in verif
 
 ## 6. The distance is the work program
 
-The protocol is written on paper; the disclosure record is laid on the table; the distance between the two is the work program. The distribution line stands at 0.062 — “whom to cover, what experience to cover” is a near-blank across the entire industry — and that number is both the blank and the starting point: whoever fills in this line first takes the first ticket to the next stage of training data.
+The protocol is written on paper; the disclosure record is laid on the table; the distance between the two is the work program. The distribution line stands at 0.094 — “whom to cover, what experience to cover” is a near-blank across the entire industry — and that number is both the blank and the starting point: whoever fills in this line first takes the first ticket to the next stage of training data.
 
 **The stock has a wall; the flow does not. And the flow requires a stack.**
 

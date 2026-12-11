@@ -1,10 +1,10 @@
 ---
 title: 'Success Provides Direction, Failure Provides Precision: How LLM Training Threw Away the Mistake Notebook'
 date: 2026-10-14 09:00:00
-updated: 2026-10-20 09:00:00
+updated: 2026-12-11 09:00:00
 categories: [技术]
 tags: [AI, failure data, training data, mistake notebook, audit]
-description: 'A correct demonstration provides direction; an attributed failure provides precision. The claim, then an audit of 33 evidence units: mainstream recipes treat failure data somewhere between discarding and shadowing, the top level is vacant at 0/33 — while 2026 flagships are already quietly mining it.'
+description: 'A correct demonstration provides direction; an attributed failure provides precision. The claim, then an audit of 33 evidence units: mainstream recipes treat failure data somewhere between discarding and shadowing, the top level is vacant at 0/33 — while the 2026 flagships have already moved first.'
 citation_title: 'Success Provides Direction, Failure Provides Precision: A Structured Audit of Failure Data in LLM Training'
 citation_author: 'Yugui Yu'
 citation_publication_date: '2026/10/14'
@@ -41,7 +41,7 @@ Because **generalization and calibration** are among the dimensions where today'
 
 Consider three lines of evidence. First, reinforcement learning with verifiable rewards (RLVR) appears to be **re-weighting existing capability rather than extending it**: pass rates at small sample counts (pass@1) keep rising, while at large sample counts (pass@k) the model never surpasses its base model — it has not learned anything new; it has merely moved what it already had to the front. Second, post-training itself damages calibration: aligned models are measurably more overconfident than their pretrained versions. Both symptoms share one name: **the model does not know where the boundary of its own ability lies** — and that is precisely the thing failure data teaches.
 
-Third, controlled evidence already exists: fine-tuning on “error + correction” paired data once pushed LLaMA-2-70B's math scores briefly past GPT-4; on a collapsing multi-step tool-use training run, process reflection supervision pulled scores up by more than 22 points and earned non-zero scores on scenarios outside the training distribution (unseen in both content and format) — where the pure supervised fine-tuning (SFT) baseline happened to score exactly zero.
+Third, controlled evidence already exists: fine-tuning on “error + correction” paired data once pushed LLaMA-2-70B's math scores briefly past GPT-4; on a collapsing multi-step tool-use training run, process reflection supervision pulled scores up by more than 22 points.
 
 The methods work; the evidence is in hand. What is missing is a systematic account of **practice**: the scattered disclosures in technical reports have never been laid side by side and compared — for lack of a shared vocabulary for “how this pipeline treats failure data”.
 
@@ -81,7 +81,7 @@ And where are all the L3 units? **Entirely in the academic-exception layer.** Th
 
 Yet the same audit also caught a **generational shift** in the act: of the five flagship pipelines of 2026, **four** run explicit failure-data components (the cohort median reaches L3). And the carrier of the failure signal is migrating — in the mainstream era, failure rode on preference pairs; in the flagship era it moves into RL environments and audit loops (preference-pair carriers among flagship mechanisms: 0/14).
 
-How to read this: **the behavior has already changed; the methodology has no name yet.** In engineering terms the industry has begun to mine failure, but no one has written it up as a reusable methodology — those are the coordinates this audit supplies.
+How to read this: **the behavior has already changed; the methodology has no name yet.** In engineering terms the industry has begun to use failure, but no one has written it up as a reusable methodology — those are the coordinates this audit supplies.
 
 ![Level distribution](/images/failure-data-fig2.png)
 
@@ -96,9 +96,9 @@ The audit also sketches a map of the vendors: five flagships, none of them with 
 3. **De-toxification cleaning** — a compulsory pre-training stage that separates three things: fake successes (reward hacking), environment failures, and genuinely valuable model failures. The flagships already set precedents: one zeroes out the reward on trajectories confirmed as hacking; another, after recording the reason for failure, removes “environment-crash” samples — you cannot teach a model to believe that a broken environment is its own fault.
 4. **An open corpus with shared protocols** — at present, not a single one exists.
 
-## 7. What Lies Behind This High Ground
+## 7. The Larger Picture
 
-Failure data is an unoccupied high ground — that is the audit's conclusion at the level of what is disclosed. And behind it sits a bigger picture: failure is not an isolated data type; it is **the most information-rich slice of the stream of practice**. How a doctor misdiagnoses and then corrects course, how a programmer gets it wrong and then repairs it — these mistakes live in no archive; they are part of living practice.
+At the level of what is disclosed, failure data is a demonstrated but unclaimed methodology — that is the audit's conclusion. And behind it sits a bigger picture: failure is not an isolated data type; it is **the most information-rich slice of the stream of practice**. How a doctor misdiagnoses and then corrects course, how a programmer gets it wrong and then repairs it — these mistakes live in no archive; they are part of living practice.
 
 That is the argument the companion paper, *Fitting the Practice, Not the Works: A Human-Referential Theory of AGI*, sets out to make: the thing to fit is not the works, but the practice. This audit is the empirical starting point of that chain of argument.
 
