@@ -1,57 +1,59 @@
-# 余玉桂战略研究室 · YYG Strategy Lab
+# YYG Strategy Lab · 余玉桂战略研究室
 
-**[English](README.en.md)** · 简体中文
+**English** | [简体中文](README.zh-CN.md)
 
-跨学科战略研究博客，基于 **Hexo + academic 主题**（极简学术风格），支持中英文双语自适应。
+The bilingual research blog of YYG Strategy Lab (余玉桂战略研究室) — cross-disciplinary notes on astronomy, geography, politics, philosophy, economy, international affairs, and technology, with a focus on AI and the human-referential fitting theory of AGI.
 
-- 线上站点：<https://yuyuguilab.github.io/>
-- 构建：Hexo 8 + 自写 academic 主题，GitHub Actions 自动部署
+Every post is published in two languages with symmetric URLs. The site runs on **Hexo 8** with a custom minimal `academic` theme (light cards + frosted glass + dark mode) and deploys automatically via GitHub Actions.
 
-## 目录结构
+- Live site: <https://yuyuguilab.github.io/>
+- Chinese site: <https://yuyuguilab.github.io/zh/>
+
+## Site Layout
+
+| Path | Content |
+|------|---------|
+| `/` | English site (default, full homepage at the root — SEO-friendly) |
+| `/zh/` | Chinese site |
+
+The root path serves the full English homepage directly (no redirect interstitial). Chinese browsers are silently guided to `/zh/` via hreflang plus a tiny inline script that does not block rendering. Each page's top navigation has a language switch that toggles between `/...` and `/zh/...` at the same path. A sitemap with hreflang pairs and `robots.txt` are generated at build time.
+
+## Repository Structure
 
 ```
-├── _config.yml           # Hexo 站点主配置（英文站，根路径 /）
-├── _config.zh.yml        # 中文站覆盖：root=/zh/ + source
-├── themes/academic/      # academic 主题（极简学术风格）
-│   ├── layout/*.njk      # Nunjucks 模板（首页/文章/分类/归档）
-│   ├── source/css        # 样式（浅色卡片 + 毛玻璃 + 深色模式）
-│   └── languages/        # 中英文案
-├── source/_posts/        # 中文文章
-├── source-en/_posts/     # 英文文章（与中文一一对应）
-├── tools/build.js        # 双语构建脚本（生成英文根站 + 中文 /zh/ + 语言切换注入）
-└── .github/workflows/    # GitHub Actions 部署
+├── _config.yml           # Main Hexo config (English site, root path /)
+├── _config.zh.yml        # Chinese site override: root=/zh/ + source dir
+├── themes/academic/      # academic theme (minimal academic style)
+│   ├── layout/*.njk      # Nunjucks templates (home/post/page/category/archive)
+│   ├── source/css        # Styles (light cards + frosted glass + dark mode)
+│   ├── source/images     # Theme-level assets (logo, shared by both languages)
+│   └── languages/        # Chinese/English UI strings
+├── source/_posts/        # Chinese posts
+├── source-en/_posts/     # English posts (one-to-one with Chinese)
+├── source/images/        # Site-level images (Chinese build)
+├── source-en/images/     # Site-level images (English build, mirrored filenames)
+├── tools/build.js        # Bilingual build script (EN root site + ZH /zh/ + sitemap)
+└── .github/workflows/    # GitHub Actions deployment
 ```
 
-## 风格
+Note the naming: `source/` builds the **Chinese** site and `source-en/` the **English** one — the opposite of what the directory names might suggest.
 
-极简学术主页：浅色径向渐变背景、半透明毛玻璃卡片、大圆角、胶囊链接、系统字体紧凑字距。顶部导航内置 light/dark 主题切换与中英文切换。
+## Writing a Post
 
-## 双语站点布局
+Create two files with the same filename, one per language:
 
-| 路径 | 内容 |
-|------|------|
-| `/` | 英文站（默认主站，根路径直接是完整首页，SEO 友好） |
-| `/zh/` | 中文站 |
-
-根路径为完整英文首页（无过渡跳转页）；中文浏览器访问时通过 hreflang + 极小内联脚本静默引导至 `/zh/`，不阻塞渲染。每页顶部导航有语言切换按钮，在 `/...` ↔ `/zh/...` 同路径间切换。
-
-## 写作
-
-新建文章（中英各一份，保持文件名一致）：
-
-```bash
-# 中文
-# source/_posts/<slug>.md
+```markdown
+<!-- source/_posts/<slug>.md (Chinese) -->
 ---
 title: 文章标题
 date: 2026-07-01
-categories: [商业]   # 用中文分类名，由 _config.yml 的 category_map 映射成 URL
+categories: [商业]
 tags: [标签1, 标签2]
 ---
 
 正文……
 
-# 英文（source-en/_posts/<slug>.md，同样的 categories 用中文名以保证 URL 对称）
+<!-- source-en/_posts/<slug>.md (English) -->
 ---
 title: Article Title
 date: 2026-07-01
@@ -59,21 +61,25 @@ categories: [商业]
 tags: [tag1, tag2]
 ---
 
-Body...
+Body in English...
 ```
 
-**注意**：英文文章的 `categories` 也写中文分类名（如 `[商业]`），这样中英文 URL 完全对称（`/business/x/` ↔ `/zh/business/x/`）。
+**Categories stay in Chinese in both files** (e.g. `[商业]`): `_config.yml`'s `category_map` translates them into URL slugs, keeping the two languages fully symmetric (`/business/x/` ↔ `/zh/business/x/`).
 
-分类体系（11 类）：商业 · 经济 · 政治 · 国际 · 国家 · 哲学 · 天文 · 地理 · 技术 · 个人 · 杂谈。
+The category system has 11 topics: Business · Economy · Politics · International · Nations · Philosophy · Astronomy · Geography · Technology · Personal · Miscellany.
 
-## 本地预览
+**Images** used by a post (social preview cards, figures) go into both `source/images/` and `source-en/images/` under the same filename, so either build can resolve `/images/...`.
+
+## Local Preview
 
 ```bash
 npm install
-node tools/build.js                    # 构建双语站点到 public/
-python3 -m http.server -d public 8000  # 访问 http://localhost:8000
+node tools/build.js                    # Build the bilingual site into public/
+python3 -m http.server -d public 8000  # Open http://localhost:8000
 ```
 
-## 部署
+`build.js` generates the English site into `public/`, the Chinese site into `public/zh/`, injects the language-switch targets, and writes `sitemap.xml` + `robots.txt`.
 
-推送到 `main` 分支即触发 GitHub Actions 自动构建部署。
+## Deployment
+
+Pushing to `main` triggers a GitHub Actions workflow that builds the site and deploys it to GitHub Pages.
