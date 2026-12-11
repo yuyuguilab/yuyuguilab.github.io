@@ -1,6 +1,6 @@
 {# 共用顶部导航：品牌名 + 导航链接 + 语言切换 + 主题切换 #}
 <nav class="top-nav">
-  <a class="nav-name" href="{{ url_for('/') }}">{{ theme.identity[config.lang].title }}</a>
+  <a class="nav-name" href="{{ url_for('/') }}"><img class="nav-logo" src="{{ url_for('images/logo.png') }}" alt="">{{ theme.identity[config.lang].title }}</a>
   <div class="nav-links">
     {% for item in theme.nav[config.lang] %}
       <a href="{{ url_for('/') }}#{{ item.id }}">{{ item.label }}</a>

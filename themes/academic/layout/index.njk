@@ -11,7 +11,6 @@
 <section class="card hero">
   <div>
     <h1>{{ theme.identity[config.lang].title }}</h1>
-    <p class="identity">{{ theme.identity[config.lang].role }}</p>
     <p class="about-line">{{ theme.identity[config.lang].about }}</p>
     <div class="links">
       {% for link in theme.links %}
@@ -21,7 +20,6 @@
       {% endfor %}
     </div>
   </div>
-  <div class="hero-mark"><img src="{{ url_for('images/logo.jpg') }}" alt="{{ config.title }}"></div>
 </section>
 
 {# —— 最新文章 —— #}

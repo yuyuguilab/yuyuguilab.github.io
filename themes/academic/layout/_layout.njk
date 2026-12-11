@@ -6,8 +6,8 @@
   <title>{% block title %}{{ config.title }}{% endblock %}</title>
   <meta name="description" content="{{ (page.description or config.description) | escape }}">
   <link rel="stylesheet" href="{{ url_for('css/main.css') }}">
-  <link rel="icon" type="image/jpeg" href="{{ url_for('images/logo.jpg') }}">
-  <link rel="apple-touch-icon" href="{{ url_for('images/logo.jpg') }}">
+  <link rel="icon" href="{{ url_for('favicon.ico') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('images/logo.png') }}">
   {# 自指 canonical：文章/独立页用 permalink；分类/标签/归档等生成器列表页无 permalink，由 url+path 自拼（path 相对 root，剥 index.html） #}
   {% set canon = page.permalink or ((config.url + '/' + (page.path or '')) | replace('index.html', '')) %}
   <link rel="canonical" href="{{ canon }}">
@@ -17,7 +17,8 @@
   <meta property="og:title" content="{{ page.title }}">
   <meta property="og:description" content="{{ (page.description or config.description) | escape }}">
   <meta property="og:url" content="{{ canon }}">
-  <meta property="og:image" content="{{ config.url }}{{ page.og_image or url_for('images/logo.jpg') }}">
+  {# og:image 用「config.url + 裸路径」拼接：config.url 已含语言根（zh 构建=/zh），url_for 会再拼一次根导致 /zh/zh 双重前缀 #}
+  <meta property="og:image" content="{{ config.url }}{{ page.og_image or '/images/logo.png' }}">
   <meta name="twitter:card" content="summary_large_image">
   {% else %}
   <meta property="og:type" content="website">
@@ -25,7 +26,7 @@
   <meta property="og:title" content="{{ config.title }}">
   <meta property="og:description" content="{{ config.description | escape }}">
   <meta property="og:url" content="{{ canon }}">
-  <meta property="og:image" content="{{ config.url }}{{ url_for('images/logo.jpg') }}">
+  <meta property="og:image" content="{{ config.url }}{{ '/images/logo.png' }}">
   <meta name="twitter:card" content="summary_large_image">
   {% endif %}
   <meta name="google-site-verification" content="SZOADQgVtUTX2HeFvqhWxl-mcLWI0BocFt2b-LUZgJg" />
