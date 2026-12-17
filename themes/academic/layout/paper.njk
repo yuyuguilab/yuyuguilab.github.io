@@ -21,10 +21,7 @@
     </p>
     <p class="post-meta paper-meta">
       {{ __('paper.preprint') }}
-      {# 版本号链接到发布列表：版本历史不占版面，但一步可达 #}
-      · {{ __('paper.version') }} <a href="{{ p.releases_url }}" target="_blank" rel="noopener">{{ p.version }}</a>
-      · {{ __('paper.first_published') }} <time datetime="{{ p.first_published }}">{{ p.first_published }}</time>
-      · {{ __('paper.this_version') }} <time datetime="{{ p.this_version }}">{{ p.this_version }}</time>
+      · {{ __('paper.published') }} <time datetime="{{ p.first_published }}">{{ p.first_published }}</time>
       · DOI <a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.doi }}</a>
       · <a href="{{ p.license_url }}" target="_blank" rel="noopener">{{ p.license }}</a>
     </p>

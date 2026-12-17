@@ -45,13 +45,11 @@ papers:
   title: Papers
 paper:
   preprint: Preprint
-  version: Version
-  first_published: First published
-  this_version: This version
+  published: Published
   download_pdf: Download PDF
   other_edition: "Chinese edition (PDF):"
   repository: GitHub repository
-  zenodo: Zenodo record
+  zenodo: Zenodo
   abstract: Abstract
   keywords: "Keywords:"
   cite_as: Cite as
