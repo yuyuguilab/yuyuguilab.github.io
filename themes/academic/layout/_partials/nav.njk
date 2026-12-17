@@ -2,8 +2,13 @@
 <nav class="top-nav">
   <a class="nav-name" href="{{ url_for('/') }}"><img class="nav-logo" src="{{ url_for('images/logo.png') }}" alt="">{{ theme.identity[config.lang].title }}</a>
   <div class="nav-links">
+    {# 带 url 的条目指向独立页面（url_for 会按当前站点的 root 自动加 /zh/ 前缀）；其余是首页锚点 #}
     {% for item in theme.nav[config.lang] %}
+      {% if item.url %}
+      <a href="{{ url_for(item.url) }}">{{ item.label }}</a>
+      {% else %}
       <a href="{{ url_for('/') }}#{{ item.id }}">{{ item.label }}</a>
+      {% endif %}
     {% endfor %}
 
     {# 语言切换：目标 URL 由 build.js 注入到 body[data-lang-target] #}

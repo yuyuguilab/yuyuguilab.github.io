@@ -3,11 +3,6 @@ title: '具身智能说的是两件事，不是一个新类型'
 date: 2026-11-26 12:00:00
 categories: [技术]
 og_image: '/images/embodied-intelligence-social-preview.png'
-citation_title: '具身智能：定义、澄清、判据与边界'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/11/26'
-citation_doi: '10.5281/zenodo.24554632'
-citation_pdf_url: 'https://github.com/yuyuguilab/embodied-intelligence/raw/main/paper_zh.pdf'
 tags: [AI, AGI, 具身智能, 人本拟合论, 机器人, 定义]
 description: '“具身智能”在两年里从专业术语变成多国政策与产业共用的词，却一直没有稳定定义。本文的诊断是：这个词并指两件相互独立的事——闭环经过物理世界，以及在给定范围内能做事；定义之争的根源，是证明了一件事就被当作证明了两件。文章给出两条可判定的条件、四项可执行的检测，并用 2024 至 2026 年的公开文本检验：具身成立而能力不足、能力成立而具身不成立的系统，都被冠以了这个名字。'
 ---

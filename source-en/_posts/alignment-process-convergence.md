@@ -3,9 +3,6 @@ title: 'Convergent Programs: Alignment as Process, Fitting as Practice'
 date: 2026-12-14 12:00:00
 categories: [技术]
 og_image: '/images/alignment-process-convergence-social-preview.png'
-citation_title: 'Convergent Programs: Alignment as Process, Fitting as Practice'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/12/14'
 tags: [AI, AGI, value alignment, human-referential fitting theory, social choice theory, process view of alignment]
 description: 'A December 2026 preprint from UMass Amherst argues that universal alignment cannot be established once and for all and must be governed as an ongoing, resource-bounded, multi-stakeholder process. In October 2026, two papers from a different lineage stated the same verdict in their own terms: fitting is a relation to be continuously maintained, not a finished artifact. This post is a commentary written from inside the human-referential fitting theory: an eight-row comparison table (a seven-of-eight match), the formal results the theory can adopt, and the questions the preprint never opens — the fitting object, the reference-frame declaration, and an executable protocol.'
 ---

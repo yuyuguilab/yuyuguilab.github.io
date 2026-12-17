@@ -24,8 +24,8 @@ links:
 
 # 导航
 nav:
-  zh: [{ label: 文章, id: posts }, { label: 分类, id: categories }, { label: 关于, id: about }]
-  en: [{ label: Posts, id: posts }, { label: Topics, id: categories }, { label: About, id: about }]
+  zh: [{ label: 文章, id: posts }, { label: 分类, id: categories }, { label: 论文, url: /papers/ }, { label: 关于, id: about }]
+  en: [{ label: Posts, id: posts }, { label: Topics, id: categories }, { label: Papers, url: /papers/ }, { label: About, id: about }]
 
 # 分类体系登记（含空分类，用于首页分类卡片显示）
 # slug 对应 _config.yml 的 category_map 映射后的 URL

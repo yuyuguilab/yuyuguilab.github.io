@@ -3,9 +3,6 @@ title: '两条路线的收敛：对齐作为过程，拟合作为实践'
 date: 2026-12-14 12:00:00
 categories: [技术]
 og_image: '/images/alignment-process-convergence-social-preview.png'
-citation_title: 'Convergent Programs: Alignment as Process, Fitting as Practice'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/12/14'
 tags: [AI, AGI, 价值对齐, 人本拟合论, 社会选择论, 对齐过程观]
 description: '2026 年 12 月，马萨诸塞大学阿默斯特分校的一支研究组在预印本中论证：通用对齐不可能一次建立，对齐必须作为持续的、资源受限的多方过程来治理。2026 年 10 月，《拟合实践，而非作品》与《拟合实践：数据方法论》从另一条传承写下同向判断。本文以人本拟合论为立场评论这篇预印本：一张八行对照表，两份互补清单，一个真正的分岔口——可直接采用的形式化结果，与预印本未曾展开的拟合对象、参照系声明与可执行协议。'
 ---

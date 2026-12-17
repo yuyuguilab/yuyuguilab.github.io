@@ -555,3 +555,30 @@ html[data-theme="dark"] .mini-link:hover { background: rgba(56, 84, 112, 0.4); }
 @media (max-width: 760px) {
   .related-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------------- 论文落地页（/papers/、/zh/papers/） ---------------- */
+.paper .post-head { margin-bottom: 4px; }
+.paper-title { font-size: 34px; line-height: 1.18; }
+.paper-author {
+  margin: 6px 0 2px;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--text);
+}
+.paper-affil { margin-left: .6em; font-size: 15px; font-weight: 500; color: var(--muted); }
+.paper-orcid { margin-left: .6em; font-size: 13px; font-weight: 600; }
+.paper-meta { display: block; margin: 2px 0 0; line-height: 1.7; }
+.paper-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 4px; }
+.paper-pdf { font-weight: 650; padding: 8px 18px; }
+.paper-other { font-size: 14.5px; color: var(--muted); margin: 6px 0 0; }
+.paper-body { margin-top: 10px; }
+.paper-body h2 { margin-top: 1.6rem; }
+.paper-abstract p { margin: .6rem 0; font-size: 16.5px; line-height: 1.78; }
+.paper-abstract p:first-child { margin-top: 0; }
+.paper-keywords { margin-top: 1.1rem; line-height: 2; }
+.paper-keywords-label { font-weight: 680; margin-right: .3em; }
+.paper-keywords .tag { background: var(--chip); color: var(--chip-text); }
+.bibtex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+@media (max-width: 560px) {
+  .paper-title { font-size: 27px; }
+}

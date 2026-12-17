@@ -41,3 +41,18 @@ stats:
   site_pv: 总访问
   site_uv: 访客
   page_pv: 阅读
+papers:
+  title: 论文
+paper:
+  preprint: 预印本
+  version: 版本
+  first_published: 首次发布
+  this_version: 本版
+  download_pdf: 下载 PDF
+  other_edition: "英文版（PDF）："
+  repository: GitHub 仓库
+  zenodo: Zenodo 记录
+  abstract: 摘要
+  keywords: "关键词："
+  cite_as: 引用
+  explainer: 通俗讲解

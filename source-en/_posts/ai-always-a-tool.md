@@ -3,11 +3,6 @@ title: 'AI Is Always a Tool: More Autonomous, Still Not a Subject'
 date: 2026-12-02 15:00:00
 categories: [技术]
 og_image: '/images/ai-always-a-tool-social-preview.png'
-citation_title: 'AI Is Always a Tool: Operational Autonomy and Practice Attribution'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/12/02'
-citation_doi: '10.5281/zenodo.24744012'
-citation_pdf_url: 'https://github.com/yuyuguilab/ai-always-a-tool/raw/main/paper.pdf'
 tags: [AI, AGI, human-referential fitting theory, tool thesis, practice attribution, recursive self-improvement, autonomy]
 description: 'Recursive self-improvement is no longer a thought experiment: systems rewrite their own code, set their own tasks and grade them, improve the pipelines that train them, and one frontier lab reports over 80 percent of merged code written by its model. Is "AI is a tool" still defensible? The companion paper, AI Is Always a Tool: Operational Autonomy and Practice Attribution, restates the stance as a falsifiable thesis: the position of an AI system in human practice is that of a tool, always --- however autonomous it becomes, so long as it has no mind. The position is decided by three interfaces: who poses the problem, who sets the standard, where the output returns. The article checks the claim item by item against 2026 self-improvement and scientific discovery, answers the slave objection and the circularity objection, and gives the mechanism: who supplies the direction signal.'
 ---

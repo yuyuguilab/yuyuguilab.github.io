@@ -4,12 +4,7 @@ date: 2026-11-20 11:00:00
 categories: [技术]
 tags: [AI, world models, AGI, human-referential fitting theory, conceptual analysis, positional polymorphism]
 description: 'Between 2024 and 2026, everyone from labs to automakers adopted the self-designation "world model," while the survey literature concedes there is no consensus on what a world model fundamentally is. This post gives a functional definition (action-conditioned, repeatedly callable) and diagnoses why the dispute never converges: one word, four positions. Physics engines are a written-in implementation, weather forecasting is a close relative, and the disembodied camera of Genie 4 is now a product feature.'
-citation_title: 'World Models: Definition, Clarification, Distinction, and Boundaries'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/11/20'
-citation_doi: '10.5281/zenodo.24384106'
 og_image: '/images/world-models-social-preview.png'
-citation_pdf_url: 'https://github.com/yuyuguilab/world-models/raw/main/paper.pdf'
 ---
 
 In February 2024, OpenAI published a technical report titled "video generation models as world simulators"; that December, DeepMind called Genie 2 a "large-scale foundation world model"; through the next two years, driving, robotics, spatial intelligence, and agent-environment simulation joined in turn, and several automakers named their cloud-side scenario generators world models. Meanwhile the survey literature concedes in plain words: **there is no consensus on what a world model fundamentally is, what it should predict, or how it should be built.** Multiple surveys of the same period organize the field around generated futures, latent-space prediction, or internal simulators—the disagreement is not about details but about the meaning of the word itself.

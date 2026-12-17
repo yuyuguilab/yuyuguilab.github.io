@@ -41,3 +41,18 @@ stats:
   site_pv: Views
   site_uv: Visitors
   page_pv: Reads
+papers:
+  title: Papers
+paper:
+  preprint: Preprint
+  version: Version
+  first_published: First published
+  this_version: This version
+  download_pdf: Download PDF
+  other_edition: "Chinese edition (PDF):"
+  repository: GitHub repository
+  zenodo: Zenodo record
+  abstract: Abstract
+  keywords: "Keywords:"
+  cite_as: Cite as
+  explainer: Plain-language explainer

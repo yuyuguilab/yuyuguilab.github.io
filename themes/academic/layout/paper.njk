@@ -1,0 +1,59 @@
+{% extends '_layout.njk' %}
+{# 论文落地页（/papers/<slug>/ 与 /zh/papers/<slug>/）：front-matter 由 tools/gen_papers.py 从论文仓的
+   已发布版本生成。页面身份按 Google Scholar 收录要求呈现：大字标题、紧邻作者、可见摘要，
+   全文 PDF 经 citation_pdf_url 指向与本页同目录的文件（跨主机的 PDF 链接会被忽略）。 #}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+
+{% block content %}
+{% set p = page.paper %}
+{% set explainer = null %}
+{% if p.explainer %}{% set explainer = site.posts.findOne({ slug: p.explainer }) %}{% endif %}
+{% include '_partials/nav.njk' %}
+
+<article class="card post paper">
+  <header class="post-head">
+    <p class="crumbs"><a href="{{ url_for('papers/') }}">{{ __('papers.title') }}</a></p>
+    <h1 class="paper-title citation_title">{{ page.title | escape }}</h1>
+    <p class="paper-author citation_author">
+      {{ p.author_display | escape }}<span class="paper-affil">{{ p.affiliation | escape }}</span>
+      {% if p.orcid %}<a class="paper-orcid" href="https://orcid.org/{{ p.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+    </p>
+    <p class="post-meta paper-meta">
+      {{ __('paper.preprint') }}
+      {# 版本号链接到发布列表：版本历史不占版面，但一步可达 #}
+      · {{ __('paper.version') }} <a href="{{ p.releases_url }}" target="_blank" rel="noopener">{{ p.version }}</a>
+      · {{ __('paper.first_published') }} <time datetime="{{ p.first_published }}">{{ p.first_published }}</time>
+      · {{ __('paper.this_version') }} <time datetime="{{ p.this_version }}">{{ p.this_version }}</time>
+      · DOI <a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.doi }}</a>
+      · <a href="{{ p.license_url }}" target="_blank" rel="noopener">{{ p.license }}</a>
+    </p>
+  </header>
+
+  <div class="paper-actions">
+    <a class="pill-link paper-pdf" href="{{ p.pdf }}">{{ __('paper.download_pdf') }}</a>
+    <a class="mini-link" href="{{ p.repo_url }}" target="_blank" rel="noopener">{{ __('paper.repository') }}</a>
+    <a class="mini-link" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ __('paper.zenodo') }}</a>
+  </div>
+  <p class="paper-other">
+    {{ __('paper.other_edition') }} <a href="{{ p.other.pdf }}">{{ p.other.title | escape }}</a>
+  </p>
+
+  <div class="post-body paper-body">
+    <h2>{{ __('paper.abstract') }}</h2>
+    <div class="paper-abstract">{{ p.abstract | safe }}</div>
+
+    {% if p.keywords and p.keywords.length %}
+    <p class="paper-keywords"><span class="paper-keywords-label">{{ __('paper.keywords') }}</span>{% for k in p.keywords %}<span class="tag">{{ k | escape }}</span>{% endfor %}</p>
+    {% endif %}
+
+    <h2>{{ __('paper.cite_as') }}</h2>
+    <pre class="bibtex">{{ p.bibtex | escape }}</pre>
+
+    {% if explainer %}
+    <h2>{{ __('paper.explainer') }}</h2>
+    <p><a href="{{ url_for(explainer.path) }}">{{ explainer.title }}</a></p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

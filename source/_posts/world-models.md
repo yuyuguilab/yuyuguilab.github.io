@@ -4,12 +4,7 @@ date: 2026-11-20 11:00:00
 categories: [技术]
 tags: [AI, 世界模型, AGI, 人本拟合论, 概念分析, 位置多态]
 description: '2024 到 2026 年，从实验室到车企都在自称“世界模型”，学界却承认对它“根本是什么、该预测什么、该怎么建”没有共识。本文给出一个功能定义（以行动为条件、可反复调用），并解释争吵为什么不收敛：一个词，四个位置——智能体的组件、评测者的基准、规划者的表征、训练者的模拟环境。物理引擎是写入实现，气象预报是近亲，Genie 4 的无身相机是产品特性。'
-citation_title: '世界模型：定义、澄清、区别与边界'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/11/20'
-citation_doi: '10.5281/zenodo.24384106'
 og_image: '/images/world-models-social-preview.png'
-citation_pdf_url: 'https://github.com/yuyuguilab/world-models/raw/main/paper_zh.pdf'
 ---
 
 2024 年 2 月，OpenAI 发布技术报告，把视频生成模型称作“世界模拟器”；同年 12 月，DeepMind 把 Genie 2 称作“大规模基础世界模型”；此后两年，驾驶、机器人、空间智能、智能体环境模拟相继跟进入场，多家车企把云端场景生成器直接命名为世界模型。与此同时，学界的综述白纸黑字地承认：**对世界模型根本是什么、该预测什么、该怎么建，没有共识。**同期出现多份综述，分别以生成未来、潜空间预测、内部模拟器为纲——分歧不在细节，在词义本身。

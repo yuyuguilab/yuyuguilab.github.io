@@ -3,11 +3,6 @@ title: 'AGI 的终极定义：九个问题'
 date: 2026-12-09 17:30:00
 categories: [技术]
 og_image: '/images/agi-deconstruction-social-preview.png'
-citation_title: 'AGI in Three Words: The Formal Definition of Intelligence and the Exchangeability of Reference Frames'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/12/09'
-citation_doi: '10.5281/zenodo.25000897'
-citation_pdf_url: 'https://github.com/yuyuguilab/agi-deconstruction/raw/main/paper_zh.pdf'
 tags: [AI, AGI, 人本拟合论, AGI 定义, 参照系, 可交换性, 九层]
 description: 'AGI 的定义长期不收敛：普适智能、分级矩阵、经济条款、心理测量模型、时间视界，每一种都有拥护者，每一种也都遭到反驳。论文《AGI 的三个词：智能的形式定义、参照系的声明与可交换性》的起点是一个观察：争论各方共享一个未经检验的假定——AGI 是一个单一的对象，问题只在于找到它的正确定义。论文放弃这个假定，把缩写拆成三个词：智能是能力概念，通用是参照系概念，人工是造物概念，三者合计提出九个可以分别回答、也可以分别失效的问题。论文据此给出三项结果：智能的形式定义（能力刻画，其形式不依赖任何参照系的内容）；参照系的声明（通用不是程度高低，而是覆盖主张，必须写明覆盖谁的实践、以谁的绩效为达标）；可交换性（参照系形式上可换，“人本”不是人类沙文主义）。七种现行定义逐层阅读，把学习能力读成通用本身的读法得到回应，地球上的取值及其四条理由、AGI 声明的九问一并给出。'
 ---

@@ -3,11 +3,6 @@ title: 'AI 永远是工具：越来越自主，依然不是主体'
 date: 2026-12-02 15:00:00
 categories: [技术]
 og_image: '/images/ai-always-a-tool-social-preview.png'
-citation_title: 'AI Is Always a Tool: Operational Autonomy and Practice Attribution'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/12/02'
-citation_doi: '10.5281/zenodo.24744012'
-citation_pdf_url: 'https://github.com/yuyuguilab/ai-always-a-tool/raw/main/paper_zh.pdf'
 tags: [AI, AGI, 人本拟合论, 工具论断, 实践归属, 递归自我改进, 自主性]
 description: '系统已经能自己改自己的代码、自己出题自己验证、自己改进训练自己的管线，一家前沿实验室合并进自己代码库的代码超过 80% 由模型编写——“AI 是工具”还说得通吗？配套论文《AI 永远是工具：操作自主性与实践归属》把这条立场写成一条可以反驳的论断：AI 在人类实践中的位置永远是工具，无论多么自主，只要它没有心。位置由三个接点决定——问题由谁提出、标准由谁定、产出回到哪里。文章用 2026 年的递归自我改进与科学发现逐项核对，回答奴隶反驳与循环质疑，并给出机制：方向信号由谁给定。'
 ---

@@ -3,11 +3,6 @@ title: 'The Ultimate Definition of AGI: Nine Questions'
 date: 2026-12-09 17:30:00
 categories: [技术]
 og_image: '/images/agi-deconstruction-social-preview.png'
-citation_title: 'AGI in Three Words: The Formal Definition of Intelligence and the Exchangeability of Reference Frames'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/12/09'
-citation_doi: '10.5281/zenodo.25000897'
-citation_pdf_url: 'https://github.com/yuyuguilab/agi-deconstruction/raw/main/paper.pdf'
 tags: [AI, AGI, human-referential fitting theory, AGI definition, reference frame, exchangeability, nine layers]
 description: 'Definitions of AGI have long failed to converge: universal intelligence, the Levels of AGI matrix, the economic clause, psychometric models, time horizons --- each has its champions and each has been rebutted. The paper AGI in Three Words: The Formal Definition of Intelligence and the Exchangeability of Reference Frames starts from an observation: the contending sides share one unexamined assumption --- AGI is a single object, and the only problem is to find its correct definition. The paper gives up that assumption and splits the abbreviation into three words belonging to three kinds of concepts: intelligence is a capability concept, generality a reference-frame concept, the artificial an artifact concept; together they raise nine questions that can be answered separately and can fail separately. On this basis the paper establishes three results: the formal definition of intelligence (a capability characterization whose form does not depend on the content of any reference frame); the declaration of the reference frame (generality is not a degree but a coverage claim, which must state whose practice is covered and whose performance is the standard); and exchangeability (reference frames are replaceable in form, so the human-referential stance is not human chauvinism). Seven current definitions are read layer by layer, the reading of generality as learning ability is answered, and the Earthbound value of the reference frame with its four grounds, and the nine questions of an AGI declaration are given.'
 ---

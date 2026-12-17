@@ -5,11 +5,6 @@ updated: 2026-12-11 09:00:00
 categories: [技术]
 tags: [AI, 失败数据, 训练数据, 错题本, 审计]
 description: '一次成功的演示给方向，一次被归因的失败给精度。本文论证这个主张，并审计 33 个证据单元：主流配方对失败数据的处理停在丢弃与影子之间，最高等级 0/33 空缺——而 2026 年前沿已经先走了一步。'
-citation_title: '成功给方向，失败给精度：大模型训练中失败数据的结构化审计'
-citation_author: 'Yugui Yu'
-citation_publication_date: '2026/10/14'
-citation_doi: '10.5281/zenodo.23355929'
-citation_pdf_url: 'https://github.com/yuyuguilab/failure-data-audit/raw/main/paper_zh.pdf'
 og_image: '/images/failure-data-audit-social-preview.png'
 ---
 
