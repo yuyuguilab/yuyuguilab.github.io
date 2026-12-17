@@ -45,13 +45,11 @@ papers:
   title: 论文
 paper:
   preprint: 预印本
-  version: 版本
-  first_published: 首次发布
-  this_version: 本版
+  published: 发布于
   download_pdf: 下载 PDF
   other_edition: "英文版（PDF）："
   repository: GitHub 仓库
-  zenodo: Zenodo 记录
+  zenodo: Zenodo
   abstract: 摘要
   keywords: "关键词："
   cite_as: 引用

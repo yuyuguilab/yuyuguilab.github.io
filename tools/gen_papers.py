@@ -345,15 +345,14 @@ def landing(paper, lang):
     desc = plain(d['abstract'])
     cut = teaser(desc, lang == 'zh')
     pub = {
-        'slug': paper['repo'], 'lang': lang, 'version': paper['tag'], 'repo': paper['repo'],
-        'first_published': paper['first'], 'this_version': paper['latest'], 'doi': paper['doi'],
+        'slug': paper['repo'], 'lang': lang, 'repo': paper['repo'],
+        'first_published': paper['first'], 'doi': paper['doi'],
         'pdf': cfg['pdf_out'], 'author_display': d['author'],
         'affiliation': d['affiliation'] or paper['affiliation'],
         'orcid': paper['orcid'], 'license': paper['license'], 'license_url': paper['license_url'],
         'keywords': paper['keywords'],
         'repo_url': 'https://github.com/%s/%s' % (OWNER, paper['repo']),
         'abstract': d['abstract'], 'bibtex': paper['bibtex'],
-        'releases_url': 'https://github.com/%s/%s/releases' % (OWNER, paper['repo']),
         'other': {'title': paper[olk]['title'], 'page': SITE + o_cfg['prefix'] + paper['repo'] + '/',
                   'pdf': SITE + o_cfg['prefix'] + paper['repo'] + '/' + o_cfg['pdf_out']},
         'explainer': paper['explainer'],
@@ -386,19 +385,20 @@ def index_page(papers, lang):
     ]
     olk = 'en' if zh else 'zh'                  # the other edition
     o_cfg = LANGS[olk]
+    # 条目放静态信息（题名/别名/首发日期/PDF/DOI）——版本号与更新时间不入列表页，
+    # 论文发新版时列表页文字不需要跟着改。
     for p in sorted(papers, key=lambda p: p['first'], reverse=True):
         here, other = p[lang], p[olk]
         cfg = LANGS[lang]
         base = cfg['prefix'] + p['repo'] + '/'
         other_pdf = o_cfg['prefix'] + p['repo'] + '/' + o_cfg['pdf_out']
         kind = '预印本' if zh else 'Preprint'
-        dates = ('%s 首次发布，%s 更新' % (p['first'], p['latest'])) if zh else (
-            'first published %s, this version %s' % (p['first'], p['latest']))
+        pub = ('%s 发布' % p['first']) if zh else ('Published %s' % p['first'])
         other_label = '英文版 PDF' if zh else 'Chinese edition (PDF)'
         head += ['### [%s](%s)' % (here['title'], base), '',
                  other['title'], '',
-                 '%s · %s · %s · [PDF](%s) · [%s](%s) · DOI [%s](https://doi.org/%s)' % (
-                     kind, p['tag'], dates, base + cfg['pdf_out'], other_label, other_pdf, p['doi'], p['doi']), '']
+                 '%s · %s · [PDF](%s) · [%s](%s) · DOI [%s](https://doi.org/%s)' % (
+                     kind, pub, base + cfg['pdf_out'], other_label, other_pdf, p['doi'], p['doi']), '']
     return '\n'.join(head)
 
 
