@@ -20,8 +20,12 @@ source-en/tags/          # 英文标签索引页
 source/_posts/           # 中文文章（/zh/）
 source/categories/       # 中文分类索引页
 source/tags/             # 中文标签索引页
+source/papers/           # 论文落地页（中文构建：index.md + paper_zh.pdf，gen_papers 生成勿手改）
+source-en/papers/        # 论文落地页（英文构建：index.md + paper.pdf，gen_papers 生成勿手改）
 themes/academic/         # 主题（layout 模板 / source 资源 / scripts helper / languages 文案）
 tools/build.js           # 双语构建脚本（核心，勿随意改动）
+tools/gen_papers.py      # 生成 /papers/ 论文落地页（数据源＝各论文仓 GitHub release，勿手改产物）
+tools/check_papers.py    # 按谷歌学术收录指南校验落地页（--online 查外链 / --live 发布后核验）
 .github/workflows/       # GitHub Actions 自动部署
 ```
 
@@ -114,6 +118,15 @@ git push origin main                   # 触发 GitHub Actions 自动部署
 
 ### 临时文件（勿提交）
 `.gitignore` 已忽略：`public/`、`node_modules/`、`db.json`、`_multiconfig.yml`、`.public-zh/`、`_config.*.public.yml`。提交前 `git status` 确认无泄漏。
+
+## 论文落地页（/papers/，gen_papers 生成，勿手改）
+
+- `/papers/<repo>/` 与 `/zh/papers/<repo>/`（repo＝论文仓名）是预印本落地页：题名、作者、可见摘要、**同目录**全文 PDF、概念 DOI、BibTeX，带 Highwire `citation_*` meta（谷歌学术逐篇收录的合规形态）。索引页 `/papers/`、`/zh/papers/` 已挂顶部导航。
+- **由 `tools/gen_papers.py` 生成、勿手改**：内容一律取自各论文仓**最新已发布 GitHub release**（题名/摘要＝标签处 LaTeX；BibTeX＋概念 DOI＝README；ORCID/许可/关键词＝`.zenodo.json`；PDF 复制到页面同目录）——**本地工作树不参与**，论文仓的未提交改动不会漏入站上。
+- **论文发新版后的刷新流程**：`python3 tools/gen_papers.py && node tools/build.js && python3 tools/check_papers.py --online`，然后正常提交推送（部署后可用 `--live` 复核）。页面可见文字刻意静态——**只有首发日期，无版本号/更新时间**——发新版实际只换 PDF，不必改页面文字。
+- `tools/check_papers.py` 三模式：离线逐页核对（必需 meta／同目录可检索 PDF ≤5MB／摘要可见／内链／sitemap）；`--online` 查外链；`--live` 比对线上与本地。
+- **规则**：`_layout.njk` 的 citation 块是 Scholar 收录必需，改主题时勿动；讲解帖**不带** citation 字段（避免被聚成论文的版本）；页面可见文字保持静态化——新增字段前先想它是否会让页面随版本过期。
+- 已知坑：gen_papers/check_papers 改完先 `python3 -c "import ast; ast.parse(open('tools/gen_papers.py').read())"` 预检语法；`--online` 用于推送前、`--live` 用于部署后。
 
 ## 验证清单（每次发布必跑）
 
