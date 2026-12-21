@@ -6,6 +6,12 @@ description: "Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own l
 
 Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own landing page with the abstract, the PDF, the DOI and a citation.
 
+### [Emotional Intelligence: Definition, Clarification, Criteria, and Boundaries](/papers/emotional-intelligence/)
+
+情感智能：定义、澄清、判据与边界
+
+Preprint · Published 2026-12-18 · [PDF](/papers/emotional-intelligence/paper.pdf) · [Chinese edition (PDF)](/zh/papers/emotional-intelligence/paper_zh.pdf) · DOI [10.5281/zenodo.25366040](https://doi.org/10.5281/zenodo.25366040)
+
 ### [AGI in Three Words: The Formal Definition of Intelligence and the Exchangeability of Reference Frames](/papers/agi-deconstruction/)
 
 AGI 的三个词：智能的形式定义、参照系的声明与可交换性
