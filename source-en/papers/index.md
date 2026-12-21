@@ -6,6 +6,12 @@ description: "Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own l
 
 Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own landing page with the abstract, the PDF, the DOI and a citation.
 
+### [Social Intelligence: Definition, Clarification, Criteria, and Boundaries](/papers/social-intelligence/)
+
+社会智能：定义、澄清、判据与边界
+
+Preprint · Published 2026-12-21 · [PDF](/papers/social-intelligence/paper.pdf) · [Chinese edition (PDF)](/zh/papers/social-intelligence/paper_zh.pdf) · DOI [10.5281/zenodo.25474482](https://doi.org/10.5281/zenodo.25474482)
+
 ### [Emotional Intelligence: Definition, Clarification, Criteria, and Boundaries](/papers/emotional-intelligence/)
 
 情感智能：定义、澄清、判据与边界
