@@ -6,6 +6,12 @@ description: "余玉桂（余玉桂战略研究室）的论文预印本：每篇
 
 余玉桂（余玉桂战略研究室）的论文预印本。每篇论文有独立落地页，含摘要、PDF、DOI 与引用方式。
 
+### [社会智能：定义、澄清、判据与边界](/zh/papers/social-intelligence/)
+
+Social Intelligence: Definition, Clarification, Criteria, and Boundaries
+
+预印本 · 2026-12-21 发布 · [PDF](/zh/papers/social-intelligence/paper_zh.pdf) · [英文版 PDF](/papers/social-intelligence/paper.pdf) · DOI [10.5281/zenodo.25474482](https://doi.org/10.5281/zenodo.25474482)
+
 ### [情感智能：定义、澄清、判据与边界](/zh/papers/emotional-intelligence/)
 
 Emotional Intelligence: Definition, Clarification, Criteria, and Boundaries
