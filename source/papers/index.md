@@ -6,6 +6,12 @@ description: "余玉桂（余玉桂战略研究室）的论文预印本：每篇
 
 余玉桂（余玉桂战略研究室）的论文预印本。每篇论文有独立落地页，含摘要、PDF、DOI 与引用方式。
 
+### [情感智能：定义、澄清、判据与边界](/zh/papers/emotional-intelligence/)
+
+Emotional Intelligence: Definition, Clarification, Criteria, and Boundaries
+
+预印本 · 2026-12-18 发布 · [PDF](/zh/papers/emotional-intelligence/paper_zh.pdf) · [英文版 PDF](/papers/emotional-intelligence/paper.pdf) · DOI [10.5281/zenodo.25366040](https://doi.org/10.5281/zenodo.25366040)
+
 ### [AGI 的三个词：智能的形式定义、参照系的声明与可交换性](/zh/papers/agi-deconstruction/)
 
 AGI in Three Words: The Formal Definition of Intelligence and the Exchangeability of Reference Frames
