@@ -1,7 +1,7 @@
 ---
 title: 'The World-Model Question: Genie 4 Is Stunning — But Can It Test for Intelligence?'
 date: 2026-10-26 21:30:00
-categories: [Technology]
+categories: [技术]
 tags: [AI, world models, Genie, human-referential fitting, training data]
 description: 'After the Genie 4 demos flooded every feed, nobody answered the question that actually matters: is environment prediction intelligence, or 3D computation plus physical-law constraints? Three cuts with the human-referential fitting theory — physics is a free lunch; the test of intelligence begins where physics runs out.'
 og_image: '/images/world-model-question-social-preview.png'
