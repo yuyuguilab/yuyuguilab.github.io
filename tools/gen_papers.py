@@ -55,6 +55,7 @@ PAPERS = [
     ('agi-deconstruction', 'agi-deconstruction'),
     ('emotional-intelligence', 'emotional-intelligence'),
     ('social-intelligence', 'social-intelligence'),
+    ('ai-generalization', 'ai-generalization'),
 ]
 
 LANGS = {
