@@ -6,6 +6,12 @@ description: "Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own l
 
 Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own landing page with the abstract, the PDF, the DOI and a citation.
 
+### [Generalization in Artificial Intelligence: Definition, Clarification, Criteria, and Boundaries](/papers/ai-generalization/)
+
+人工智能的泛化：定义、澄清、判据与边界
+
+Preprint · Published 2026-12-25 · [PDF](/papers/ai-generalization/paper.pdf) · [Chinese edition (PDF)](/zh/papers/ai-generalization/paper_zh.pdf) · DOI [10.5281/zenodo.25618045](https://doi.org/10.5281/zenodo.25618045)
+
 ### [Social Intelligence: Definition, Clarification, Criteria, and Boundaries](/papers/social-intelligence/)
 
 社会智能：定义、澄清、判据与边界

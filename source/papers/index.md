@@ -6,6 +6,12 @@ description: "余玉桂（余玉桂战略研究室）的论文预印本：每篇
 
 余玉桂（余玉桂战略研究室）的论文预印本。每篇论文有独立落地页，含摘要、PDF、DOI 与引用方式。
 
+### [人工智能的泛化：定义、澄清、判据与边界](/zh/papers/ai-generalization/)
+
+Generalization in Artificial Intelligence: Definition, Clarification, Criteria, and Boundaries
+
+预印本 · 2026-12-25 发布 · [PDF](/zh/papers/ai-generalization/paper_zh.pdf) · [英文版 PDF](/papers/ai-generalization/paper.pdf) · DOI [10.5281/zenodo.25618045](https://doi.org/10.5281/zenodo.25618045)
+
 ### [社会智能：定义、澄清、判据与边界](/zh/papers/social-intelligence/)
 
 Social Intelligence: Definition, Clarification, Criteria, and Boundaries
