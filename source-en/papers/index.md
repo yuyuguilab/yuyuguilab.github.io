@@ -6,6 +6,12 @@ description: "Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own l
 
 Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own landing page with the abstract, the PDF, the DOI and a citation.
 
+### [Measurement and Institutions of Reference Frames in Artificial Intelligence](/papers/reference-frames/)
+
+人工智能参照系的测量与制度
+
+Preprint · Published 2026-12-29 · [PDF](/papers/reference-frames/paper.pdf) · [Chinese edition (PDF)](/zh/papers/reference-frames/paper_zh.pdf) · DOI [10.5281/zenodo.25743647](https://doi.org/10.5281/zenodo.25743647)
+
 ### [Generalization in Artificial Intelligence: Definition, Clarification, Criteria, and Boundaries](/papers/ai-generalization/)
 
 人工智能的泛化：定义、澄清、判据与边界

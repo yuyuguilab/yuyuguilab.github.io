@@ -6,6 +6,12 @@ description: "余玉桂（余玉桂战略研究室）的论文预印本：每篇
 
 余玉桂（余玉桂战略研究室）的论文预印本。每篇论文有独立落地页，含摘要、PDF、DOI 与引用方式。
 
+### [人工智能参照系的测量与制度](/zh/papers/reference-frames/)
+
+Measurement and Institutions of Reference Frames in Artificial Intelligence
+
+预印本 · 2026-12-29 发布 · [PDF](/zh/papers/reference-frames/paper_zh.pdf) · [英文版 PDF](/papers/reference-frames/paper.pdf) · DOI [10.5281/zenodo.25743647](https://doi.org/10.5281/zenodo.25743647)
+
 ### [人工智能的泛化：定义、澄清、判据与边界](/zh/papers/ai-generalization/)
 
 Generalization in Artificial Intelligence: Definition, Clarification, Criteria, and Boundaries

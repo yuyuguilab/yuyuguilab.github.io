@@ -56,6 +56,7 @@ PAPERS = [
     ('emotional-intelligence', 'emotional-intelligence'),
     ('social-intelligence', 'social-intelligence'),
     ('ai-generalization', 'ai-generalization'),
+    ('reference-frames', 'reference-frames'),
 ]
 
 LANGS = {
@@ -320,7 +321,30 @@ def collect(repo, explainer):
         else:
             raise ValueError('no %s tex file at %s' % (lang, tag))
         d = paper.setdefault(lang, {})
-        d['title'], d['author'], d['affiliation'], d['abstract'] = paper_text(raw.decode('utf-8'))
+        try:
+            d['title'], d['author'], d['affiliation'], d['abstract'] = paper_text(raw.decode('utf-8'))
+        except ValueError as exc:
+            # Some papers define their abstract's counts as LaTeX numeric macros (\NDocs{} etc.).
+            # For those, take the already-expanded abstract from .zenodo.json of the same tag,
+            # while keeping title/author/affiliation from the tex source.
+            if 'unsupported LaTeX in abstract/title' not in str(exc):
+                raise
+            d['title'] = plain(tex_fragment(brace_arg(raw.decode('utf-8'), 'title')))
+            author = re.sub(r'(?<!\\)%[^\n]*', '', brace_arg(raw.decode('utf-8'), 'author'))
+            author = re.sub(r'\\(?:texttt|thanks|href)\{[^{}]*\}(?:\{[^{}]*\})?', '', author)
+            parts = [plain(tex_fragment(x)) for x in re.split(r'\\\\', author)]
+            parts = [x for x in parts if x]
+            d['author'], d['affiliation'] = parts[0], ' '.join(parts[1:])
+            if lang == 'en':
+                abs_text = zen.get('description', '')
+                d['abstract'] = '<p>%s</p>' % html.escape(abs_text, quote=False) if abs_text else ''
+            else:
+                zh_ads = [x['description'] for x in zen.get('additional_descriptions', [])
+                          if re.search(r'[\u4e00-\u9fff]', x.get('description', ''))]
+                d['abstract'] = ''.join('<p>%s</p>' % html.escape(a, quote=False) for a in zh_ads)
+            if not d['abstract']:
+                raise
+            print('  note: %s abstract taken from .zenodo.json (numeric macros in tex)' % lang)
         if d['affiliation'] and not paper.get('affiliation'):
             paper['affiliation'] = d['affiliation']
         for name in cfg['pdf_in']:
