@@ -211,9 +211,9 @@ def main():
             if url not in links:
                 problems.append('%s is not linked from %s' % (url, prefix))
         other_links = [h for h in links if h.startswith(other_prefix) and h.endswith('/' + other_pdf)]
-        if sorted(other_links) != sorted(other_prefix + os.path.basename(u.rstrip('/')) + '/' + other_pdf for u in mine):
-            problems.append('%s: the other-edition PDF links are wrong (%d found for %d papers)' % (
-                prefix, len(other_links), len(mine)))
+        if other_links:
+            problems.append('%s: other-edition PDF links should not appear in the index (%d found)' % (
+                prefix, len(other_links)))
         for href in links:
             if href.startswith('/') and not local_path(href):
                 problems.append('%s: broken internal link %s' % (prefix, href))

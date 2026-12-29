@@ -32,9 +32,11 @@
     <a class="mini-link" href="{{ p.repo_url }}" target="_blank" rel="noopener">{{ __('paper.repository') }}</a>
     <a class="mini-link" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ __('paper.zenodo') }}</a>
   </div>
+  {% if p.other %}
   <p class="paper-other">
     {{ __('paper.other_edition') }} <a href="{{ p.other.pdf }}">{{ p.other.title | escape }}</a>
   </p>
+  {% endif %}
 
   <div class="post-body paper-body">
     <h2>{{ __('paper.abstract') }}</h2>

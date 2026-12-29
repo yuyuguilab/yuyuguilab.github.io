@@ -380,10 +380,12 @@ def landing(paper, lang):
         'keywords': paper['keywords'],
         'repo_url': 'https://github.com/%s/%s' % (OWNER, paper['repo']),
         'abstract': d['abstract'], 'bibtex': paper['bibtex'],
-        'other': {'title': paper[olk]['title'], 'page': SITE + o_cfg['prefix'] + paper['repo'] + '/',
-                  'pdf': SITE + o_cfg['prefix'] + paper['repo'] + '/' + o_cfg['pdf_out']},
-        'explainer': paper['explainer'],
     }
+    # 英文落地页不显示另一语种（中文）的题名与 PDF（作者 2026-12-29 裁定）
+    if lang == 'zh':
+        pub['other'] = {'title': paper[olk]['title'], 'page': SITE + o_cfg['prefix'] + paper['repo'] + '/',
+                        'pdf': SITE + o_cfg['prefix'] + paper['repo'] + '/' + o_cfg['pdf_out']}
+    pub['explainer'] = paper['explainer']
     fm = [
         '---', 'title: %s' % q(d['title']), 'layout: paper',
         'date: %s 00:00:00' % paper['first'], 'updated: %s 00:00:00' % paper['latest'],
@@ -410,22 +412,19 @@ def index_page(papers, lang):
          'Preprints by Yugui Yu (YYG Strategy Lab). Each paper has its own landing page with the abstract, the PDF, the DOI and a citation.'),
         '',
     ]
-    olk = 'en' if zh else 'zh'                  # the other edition
-    o_cfg = LANGS[olk]
-    # 条目放静态信息（题名/别名/首发日期/PDF/DOI）——版本号与更新时间不入列表页，
-    # 论文发新版时列表页文字不需要跟着改。
+    # 列表项只给本语种题名与本语种 PDF；英文列表不显示中文题名，
+    # 中文列表不显示英文 PDF（作者 2026-12-29 裁定）。
     for p in sorted(papers, key=lambda p: p['first'], reverse=True):
-        here, other = p[lang], p[olk]
+        here = p[lang]
         cfg = LANGS[lang]
         base = cfg['prefix'] + p['repo'] + '/'
-        other_pdf = o_cfg['prefix'] + p['repo'] + '/' + o_cfg['pdf_out']
         kind = '预印本' if zh else 'Preprint'
         pub = ('%s 发布' % p['first']) if zh else ('Published %s' % p['first'])
-        other_label = '英文版 PDF' if zh else 'Chinese edition (PDF)'
-        head += ['### [%s](%s)' % (here['title'], base), '',
-                 other['title'], '',
-                 '%s · %s · [PDF](%s) · [%s](%s) · DOI [%s](https://doi.org/%s)' % (
-                     kind, pub, base + cfg['pdf_out'], other_label, other_pdf, p['doi'], p['doi']), '']
+        head += ['### [%s](%s)' % (here['title'], base), '']
+        if zh:
+            head += [p['en']['title'], '']
+        head += ['%s · %s · [PDF](%s) · DOI [%s](https://doi.org/%s)' % (
+            kind, pub, base + cfg['pdf_out'], p['doi'], p['doi']), '']
     return '\n'.join(head)
 
 
