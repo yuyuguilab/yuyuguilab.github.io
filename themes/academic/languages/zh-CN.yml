@@ -1,10 +1,19 @@
 home:
-  posts: 最新文章
+  research: 论文
+  writing: 最新文章
+  all_papers: 全部论文
+  recent: 全部文章
+  series: 论文系列，按发表先后
+  latest_paper: 最新论文
+  paper_no: 第 %s 篇
+  explainer: 通俗讲解
+  stat_papers: 篇论文
+  stat_posts: 篇文章
+  stat_bilingual: 中英双语
   topics: 分类
   articles: 篇
   empty: 暂无文章
   about_title: 关于
-  recent: 全部文章
 post:
   published: 发布于
   updated: 更新于

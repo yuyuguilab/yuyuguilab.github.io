@@ -1,10 +1,19 @@
 home:
-  posts: Recent Posts
+  research: Research
+  writing: Latest writing
+  all_papers: All papers
+  recent: All Posts
+  series: The paper series, in order of publication
+  latest_paper: Latest paper
+  paper_no: Paper %s
+  explainer: Plain-language explainer
+  stat_papers: papers
+  stat_posts: posts
+  stat_bilingual: In English and Chinese
   topics: Topics
   articles: posts
   empty: No posts yet.
   about_title: About
-  recent: All Posts
 post:
   published: Published
   updated: Updated

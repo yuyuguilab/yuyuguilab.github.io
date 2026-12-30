@@ -5,16 +5,18 @@
 {% block content %}
 {% include '_partials/nav.njk' %}
 
-{# 分类索引页（type: categories） #}
+{# 分类索引页（type: categories）：只列有文章的分类 #}
 {% if page.type == 'categories' %}
 <section class="card">
   <h2>{{ __('category.title') }}</h2>
   <div class="cat-grid">
     {% for cat in theme.categories %}
+      {% if cat_count(cat.slug) %}
       <a class="cat-card" href="{{ url_for('categories/' + cat.slug + '/') }}">
         <span class="cat-card-name">{{ cat.name[config.lang] }}</span>
         <span class="cat-card-count">{{ cat_count(cat.slug) }} {{ __('home.articles') }}</span>
       </a>
+      {% endif %}
     {% endfor %}
   </div>
   <p class="post-back"><a href="{{ url_for('/') }}">{{ __('post.back_home') }}</a></p>

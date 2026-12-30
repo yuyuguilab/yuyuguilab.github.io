@@ -1,34 +1,54 @@
 # academic 主题配置（极简学术风格）
-# 还原 minimal-academic-homepage 设计：浅色卡片 + 毛玻璃 + 大圆角 + 胶囊链接
+# 内页：浅色卡片 + 大圆角；主页（2026-12 改版）：研究工作室版式，色值取自随笔/vis 的品牌规范
 
 # 头像/Logo（暂用文字 logo，后续可换 assets）
 avatar: ""
 
-# 首页 hero 区身份信息（中英）
+# 身份信息（中英）：title 用于导航品牌名与关于栏，about 是关于栏里的简介，讲研究室自己的定位、现阶段方向与主要成果
+# 方案一（作者 2026-12-30 从三个润色稿中选定）：留余地明说；AGI 人本拟合论作为现阶段主要成果出现
 identity:
   zh:
     title: 余玉桂战略研究室
-    about: 跨学科战略研究笔记 —— 关注天文、地理、政治、哲学、经济、国际、国家、商业、个人与技术。以跨域视角记录思考，沉淀长期判断。在 AI 领域提出 AGI 人本拟合论——拟合实践，而非作品；存量有墙，流量无墙。
+    about: "立足人工智能领域的研究室，课题不限于已有方向。现阶段的主要研究方向是人工智能的哲学理论、概念、规范与测量；主要成果是 AGI 人本拟合论及围绕它的系列论文。"
   en:
     title: YYG Strategy Lab
-    about: Cross-disciplinary strategy notes — astronomy, geography, politics, philosophy, economy, international affairs, nations, companies, individuals, and technology. Recording thinking across domains and distilling long-term judgments. In AI, author of the AGI human-referential fitting theory — fit the practice, not the works; the stock has a wall, the flow does not.
+    about: "A research lab rooted in artificial intelligence, with topics not limited to its current lines. Its main research directions at this stage are the philosophical theory, concepts, norms and measurement of AI; its main result so far is the human-referential fitting theory of AGI and the series of papers around it."
 
-# 社交链接（hero 区胶囊按钮）
+# 主页开头的文案（中英）：kicker 是金色小标签，headline 是墨蓝通栏里的主句（<br> 控制断行），intro 是一句介绍
+home:
+  # “读理论”按钮指向的讲解帖 slug
+  theory_slug: agi-fitting-theory
+  hero:
+    zh:
+      kicker: "AGI 人本拟合论"
+      headline: "拟合实践，<br>而非作品。"
+      intro: "研究人工智能与人类实践的关系：论文逐篇给出定义、判据与失效条件；文章评述对齐研究、产业动态与公开论断。"
+      read_theory: "读理论"
+    en:
+      kicker: "AGI HUMAN-REFERENTIAL FITTING THEORY"
+      headline: "Fit the practice,<br>not the works."
+      intro: "How artificial intelligence relates to human practice: papers that give a definition, criteria and failure conditions one by one; essays on alignment research, industry developments and public claims."
+      read_theory: "Read the theory"
+
+# 联系与社交链接（主页关于栏）：单行平铺
 links:
-  - label: { zh: 邮件, en: Email }
+  - label: { zh: 邮箱, en: Email }
     url: mailto:they4897@gmail.com
-    icon: "✉"
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/yuyuguilab
-    icon: "⌥"
+  - label: { zh: X, en: X }
+    url: https://x.com/YuYuguiLab
+  - label: { zh: ORCID, en: ORCID }
+    url: https://orcid.org/0009-0001-7217-4179
 
-# 导航
+# 导航（id 指向主页锚点，url 指向独立页面）
 nav:
   zh: [{ label: 文章, id: posts }, { label: 分类, id: categories }, { label: 论文, url: /papers/ }, { label: 关于, id: about }]
   en: [{ label: Posts, id: posts }, { label: Topics, id: categories }, { label: Papers, url: /papers/ }, { label: About, id: about }]
 
-# 分类体系登记（含空分类，用于首页分类卡片显示）
+# 分类体系登记
 # slug 对应 _config.yml 的 category_map 映射后的 URL
+# 主页与分类索引页只显示有文章的分类；cat_display 需要完整登记表来做名称映射
 categories:
   - slug: business
     name: { zh: 商业, en: Business }

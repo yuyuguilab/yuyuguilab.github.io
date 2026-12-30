@@ -26,8 +26,34 @@
   <meta property="og:title" content="{{ config.title }}">
   <meta property="og:description" content="{{ config.description | escape }}">
   <meta property="og:url" content="{{ canon }}">
-  <meta property="og:image" content="{{ config.url }}{{ '/images/logo.png' }}">
+  {# 主页 og:image＝1200×630 品牌社交图（两种语言各自一份，同路径不同内容）；不再是 460×460 的标志 #}
+  <meta property="og:image" content="{{ config.url }}{{ '/images/home-social-preview.png' }}">
   <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  <meta property="og:locale" content="{{ 'zh_CN' if config.lang === 'zh' else 'en_US' }}">
+  {% if is_home() %}
+  {# 结构化数据：站点＋作者（ORCID／GitHub／X）；只上主页。注意 Nunjucks 不支持对象字面量表达式，这里写的是字面 JSON ＋ 插值 #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "{{ config.title }}",
+        "url": "{{ canon }}",
+        "description": "{{ config.description }}",
+        "inLanguage": "{{ 'zh-CN' if config.lang === 'zh' else 'en' }}"
+      },
+      {
+        "@type": "Person",
+        "name": "{{ '余玉桂' if config.lang === 'zh' else 'Yugui Yu' }}",
+        "url": "https://yuyuguilab.github.io/",
+        "affiliation": { "@type": "Organization", "name": "{{ config.title }}" },
+        "sameAs": ["https://orcid.org/0009-0001-7217-4179", "https://github.com/yuyuguilab", "https://x.com/YuYuguiLab"]
+      }
+    ]
+  }
+  </script>
   {% endif %}
   <meta name="google-site-verification" content="SZOADQgVtUTX2HeFvqhWxl-mcLWI0BocFt2b-LUZgJg" />
   {# Highwire citation meta tags (Google Scholar landing page) — posts opt in via front-matter；
@@ -46,12 +72,12 @@
   <script>(function(){try{var t=localStorage.getItem('theme')||'auto';if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
-  <main class="container">
+  <main class="container{% if is_home() %} container--home{% endif %}">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="footer">
-    © {{ date_year }} {{ config.title }}
+    © {{ date_year() }} {{ config.title }}
     <span class="footer-stats">
       <span id="busuanzi_container_site_pv" style="display:none">
         {{ __('stats.site_pv') }} <span id="busuanzi_value_site_pv"></span>

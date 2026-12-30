@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------- Site (Hexo 顶层标准字段)
 title: YYG Strategy Lab
 subtitle: "余玉桂战略研究室"
-description: Cross-disciplinary strategy notes — astronomy, geography, politics, philosophy, economy, international affairs, nations, business, individuals, technology, and miscellany.
+description: "Research on how AI relates to human practice: the AGI human-referential fitting theory, its papers, and essays on alignment research, industry developments and public claims."
 keywords: strategy,research,Yu Yugui,战略,研究
 author: Yu Yugui
 language: en
@@ -50,10 +50,10 @@ highlight:
   auto_detect: false
   tab_replace: "  "
 
-# Home page setting
+# Home page setting（per_page: 0 = 主页只出一页，不再生成没有入口的 /page/2/ 重复页）
 index_generator:
   path: ""
-  per_page: 10
+  per_page: 0
   order_by: -date
 
 # Category & Tag（per_page: 0 = 清单页一次显完，不分页）

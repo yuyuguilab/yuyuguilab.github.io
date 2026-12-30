@@ -3,65 +3,121 @@
 {% block title %}{{ config.title }}{% endblock %}
 
 {% block content %}
+{% set home = home_data() %}
+{% set hero = theme.home.hero[config.lang] %}
+{% set featured = home.papers.latest[0] %}
+{% set theory_url = url_for(home.theory) if home.theory else url_for('papers/practice-fitting-theory/') %}
 
 {# —— 顶部导航 —— #}
 {% include '_partials/nav.njk' %}
 
-{# —— Hero 区 —— #}
-<section class="card hero">
-  <div>
-    <h1>{{ theme.identity[config.lang].title }}</h1>
-    <p class="about-line">{{ theme.identity[config.lang].about }}</p>
-    <div class="links">
-      {% for link in theme.links %}
-        <a class="pill-link" href="{{ link.url }}" target="_blank" rel="noopener">
-          {{ link.icon }} {{ link.label[config.lang] }}
-        </a>
-      {% endfor %}
+{# —— 开头：墨蓝通栏。主句讲研究纲领，右侧放最新一篇论文的封面 —— #}
+<section class="home-band home-hero">
+  <div class="home-hero-text">
+    <p class="home-kicker">{{ hero.kicker }}</p>
+    <h1 class="home-headline">{{ hero.headline | safe }}</h1>
+    <p class="home-intro">{{ hero.intro }}</p>
+    <p class="home-stats">
+      <strong>{{ home.stats.papers }}</strong> {{ __('home.stat_papers') }}<span class="home-stats-sep">·</span><strong>{{ home.stats.posts }}</strong> {{ __('home.stat_posts') }}<span class="home-stats-sep">·</span>{{ __('home.stat_bilingual') }}
+    </p>
+    <div class="home-actions">
+      <a class="home-btn home-btn-solid" href="{{ theory_url }}">{{ hero.read_theory }}</a>
+      <a class="home-btn" href="{{ url_for('papers/') }}">{{ __('home.all_papers') }} →</a>
     </div>
   </div>
-</section>
-
-{# —— 最新文章 —— #}
-<section class="card" id="posts">
-  <div class="card-head">
-    <h2>{{ __('home.posts') }}</h2>
-    <a class="more-link" href="{{ url_for('archives/') }}">{{ __('home.recent') }} →</a>
-  </div>
-  {% if page.posts and page.posts.length %}
-    <ul class="post-list">
-      {% for post in page.posts.toArray().slice(0, 8) %}
-        <li>
-          <a href="{{ url_for(post.path) }}">{{ post.title }}</a>
-          <span class="post-meta">{{ date(post.date, 'YYYY-MM-DD') }}</span>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p style="color:var(--muted)">{{ __('home.empty') }}</p>
+  {% if featured and featured.cover %}
+  <a class="home-hero-cover" href="{{ url_for(featured.path) }}">
+    <img src="{{ url_for(featured.cover) }}" alt="{{ featured.title }}" width="1200" height="630" fetchpriority="high">
+    <span class="home-hero-cap">{{ __('home.latest_paper') }} · {{ __('home.paper_no', featured.no) }}</span>
+    <span class="home-hero-cap-title">{{ featured.title }}</span>
+  </a>
   {% endif %}
 </section>
 
-{# —— 分类卡片 —— #}
-<section class="card" id="categories">
-  <h2>{{ __('home.topics') }}</h2>
-  <div class="cat-grid">
-    {% for cat in theme.categories %}
-      <a class="cat-card" href="{{ url_for('categories/' + cat.slug + '/') }}">
-        <span class="cat-card-name">{{ cat.name[config.lang] }}</span>
-        <span class="cat-card-count">{{ cat_count(cat.slug) }} {{ __('home.articles') }}</span>
+{# —— 论文：封面卡片（从第二篇起）＋系列全目 —— #}
+<section class="home-section">
+  <div class="home-section-head">
+    <h2 class="home-section-title">{{ __('home.research') }}</h2>
+    <a class="home-more" href="{{ url_for('papers/') }}">{{ __('home.all_papers') }} →</a>
+  </div>
+  {% if home.papers.latest.length > 1 %}
+  <div class="paper-grid">
+    {% for p in home.papers.latest.slice(1, 4) %}
+    <article class="paper-card">
+      {% if p.cover %}
+      <a class="paper-card-cover" href="{{ url_for(p.path) }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ url_for(p.cover) }}" alt="" width="1200" height="630" loading="lazy" decoding="async">
       </a>
+      {% endif %}
+      <div class="paper-card-body">
+        <p class="paper-card-meta">{{ __('home.paper_no', p.no) }} · {{ p.date }}</p>
+        <h3 class="paper-card-title"><a href="{{ url_for(p.path) }}">{{ p.title }}</a></h3>
+        {% if p.description %}<p class="paper-card-desc">{{ p.description }}</p>{% endif %}
+        {% if p.explainerPath %}<a class="paper-card-explainer" href="{{ url_for(p.explainerPath) }}">{{ __('home.explainer') }} →</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if home.papers.series.length %}
+  <div class="paper-series-wrap">
+    <p class="paper-series-label">{{ __('home.series') }}</p>
+    <ol class="paper-series">
+      {% for p in home.papers.series %}
+      <li>
+        <span class="paper-series-no">{{ p.noPad }}</span>
+        <a href="{{ url_for(p.path) }}">{{ p.title }}</a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</section>
+
+{# —— 最新文章：论文讲解之外的文章，行式列表；末尾一行是有文章的分类 —— #}
+<section class="home-section" id="posts">
+  <div class="home-section-head">
+    <h2 class="home-section-title">{{ __('home.writing') }}</h2>
+    <a class="home-more" href="{{ url_for('archives/') }}">{{ __('home.recent') }} →</a>
+  </div>
+  {% if home.articles.length %}
+  <div class="article-list">
+    {% for a in home.articles %}
+    <a class="article-row" href="{{ url_for(a.path) }}">
+      <time class="article-date" datetime="{{ date(a.date, 'YYYY-MM-DD') }}">{{ date(a.date, 'YYYY-MM-DD') }}</time>
+      <span class="article-main">
+        <span class="article-title">{{ a.title }}</span>
+        {% if a.description %}<span class="article-desc">{{ a.description }}</span>{% endif %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="home-empty">{{ __('home.empty') }}</p>
+  {% endif %}
+  {% if home.topics.length %}
+  <div class="home-topics" id="categories">
+    <span class="home-topics-label">{{ __('home.topics') }}</span>
+    {% for c in home.topics %}
+    <a class="home-topic" href="{{ url_for(c.path) }}">{{ cat_display(c.slug) }} <span class="home-topic-count">{{ c.count }}</span></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+{# —— 关于：标志、一句简介、联系链接 —— #}
+<section class="home-band home-about" id="about">
+  <div class="home-about-id">
+    <img class="home-about-logo" src="{{ url_for('images/logo.png') }}" alt="">
+    <div>
+      <p class="home-about-name">{{ theme.identity[config.lang].title }}</p>
+      <p class="home-about-line">{{ theme.identity[config.lang].about }}</p>
+    </div>
+  </div>
+  <div class="home-about-links">
+    {% for link in theme.links %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label[config.lang] }}</a>
     {% endfor %}
   </div>
 </section>
-
-{# —— 关于 —— #}
-<section class="card" id="about">
-  <h2>{{ __('home.about_title') }}</h2>
-  <p class="about-line">{{ theme.identity[config.lang].about }}</p>
-  <p class="about-line" style="color:var(--muted);margin-top:1rem">
-    © {{ date_year }} {{ config.title }}
-  </p>
-</section>
-
 {% endblock %}
