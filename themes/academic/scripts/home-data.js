@@ -59,11 +59,10 @@ hexo.extend.helper.register('home_data', function () {
 
   // 主页开头放最新一篇，下面的卡片从第二篇起，同一张封面不在一页里出现两次
   var latest = series.slice().reverse();
-  var explainerSlugs = {};
-  series.forEach(function (p) { if (p.explainerSlug) explainerSlugs[p.explainerSlug] = true; });
 
-  var articles = posts.filter(function (post) { return !explainerSlugs[post.slug]; })
-    .slice(0, 6)
+  // 最新文章＝全站最新的 6 篇（含论文讲解帖），与“全部文章”列表逐条对应（作者 2026-12-30 裁定：
+  // 不再剔除讲解帖——此前剔了，主页最新文章与归档页最新几篇对不上）
+  var articles = posts.slice(0, 6)
     .map(function (post) {
       return { title: post.title, path: post.path, date: post.date, description: blurb(post.description || '') };
     });
